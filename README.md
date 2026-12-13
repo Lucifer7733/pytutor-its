@@ -18,19 +18,6 @@ an identical copy.
 Steps 1 and 2 must run first: the tutor, the tests and the evaluation all read the files they write.
 Set `PYTUTOR_KB=baseline` before step 4 to run the tutor on the baseline instead of the ontology.
 
-## Reproduce the evaluation (report Section 4.6)
-    python eval/run_all.py                   # E0–E9 -> results/*.json, figures/*.png (seed 20261125)
-    python eval/verify_s1.py                 # E6: adds misconception M5 with no Python change
-    python eval/export_inferred.py           # ontology/pytutor_inferred.owl with HermiT's inferences saved
-Simulated learners are used throughout; no human data is involved.
-
-## Deploy (report Section 4.4 and Appendix J)
-    python ontology/build_ontology.py && python baseline/export_baseline.py
-    docker build -f Dockerfile.ubuntu -t pytutor .
-    docker run -d -p 8000:8000 pytutor
-    python eval/http_smoke.py http://127.0.0.1:8000    # 15 end-to-end HTTP checks
-    python eval/load_check.py http://127.0.0.1:8000    # 400 requests from 8 concurrent clients
-
 ## Layout
 | Folder | Contents |
 |---|---|
