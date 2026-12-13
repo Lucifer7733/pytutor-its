@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Feedback · PyTutor{% endblock %}
+{% block body %}
+<div class="grid">
+<div>
+  <div class="card">
+    <p class="muted">Question {{ item.id }}</p>
+    {% if r.correct %}
+      <div class="verdict ok">Correct. The program prints {{ item.correct if item.type != 'multiple_choice' else 'option ' ~ item.correct }}.</div>
+    {% else %}
+      <div class="verdict no">Not quite. You answered "{{ r.answer }}".</div>
+    {% endif %}
+    <pre class="code">{{ item.code }}</pre>
+
+    {% for f in r.feedback %}
+      <div class="misc">
+        <p><span class="tag {{ f.status.split()[0] }}">{{ f.status }}</span> <strong>{{ f.code }} · {{ f.label }}</strong></p>
+        <p>{{ f.feedback }}</p>
+        <p class="muted">{{ f.explanation }}</p>
+        {% if f.support_tool == 'a truth table' %}
+          <table class="tt"><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th></tr>
+          <tr><td>True</td><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr>
+          <tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr></table>
+        {% elif f.support_tool == 'an execution trace' %}
+          <p class="muted">Execution trace: read the chain from the top. Mark each condition True or False; stop at the first True one. Every branch below it is skipped.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+    {% if r.outcome == 'unknown_error' %}
+      <p>The correct output is <code>{{ item.correct }}</code>. Your answer does not match a misunderstanding PyTutor knows about, so it is treated as a slip rather than a misconception.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Why PyTutor decided this</h2>
+    <ol class="why">
+    {% for s in r.explanation %}
+      <li><span class="tag {{ s.prov }}">{{ s.prov }}</span> {{ s.text }}</li>
+    {% endfor %}
+    </ol>
+    <p class="muted">asserted = stored in the ontology · inferred = derived by the reasoner · observed = your answers · computed = derived by baseline code</p>
+  </div>
+
+  <div class="card next">
+    {% if rec.action == 'remediate' %}
+      <div style="flex:1 1 100%"><h2>Recommended activity: {{ activity.label }}</h2><p>{{ activity.instructions }}</p></div>
+      <form method="post" action="{{ url_for('activity_done', mid=rec.misconception) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">I have done this activity</button></form>
+    {% elif rec.action == 'complete' %}
+      <a class="btn" href="{{ url_for('index') }}">All topics mastered: back to overview</a>
+    {% else %}
+      {% if rec.action == 'review_prerequisite' %}<p style="flex:1 1 100%">Next: review <strong>{{ clabel }}</strong>, a prerequisite of the topic where {{ mlabel.code }} keeps appearing.</p>{% endif %}
+      <a class="btn" href="{{ url_for('item', qid=rec.item) }}">Next question</a>
+      <a class="btn secondary" href="{{ url_for('index') }}">Overview</a>
+    {% endif %}
+  </div>
+</div>
+<aside class="card">
+  <h2>Mastery</h2>
+  {% for c in concepts %}
+    <div class="concept"><div class="row"><span>{{ c.label }}</span><span class="muted">{{ '%.0f'|format(c.p*100) }}%</span></div>
+    <div class="bar {{ 'done' if c.mastered }}"><div style="width: {{ '%.0f'|format(c.p*100) }}%"></div></div></div>
+  {% endfor %}
+</aside>
+</div>
+{% endblock %}

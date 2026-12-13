@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ label }} · PyTutor{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>{{ label }}</h1>
+  {% if rd.ready %}
+    <div class="verdict ok">You are ready for this topic: every prerequisite is mastered.</div>
+    <a class="btn" href="{{ url_for('item', qid=first) }}">Start a question</a>
+  {% else %}
+    <div class="verdict no">Not yet: {{ rd.missing|length }} prerequisite topic(s) are not mastered.</div>
+    <p>Before <strong>{{ label }}</strong>, master: {% for m in rd.missing %}<a href="{{ url_for('topic', cid=m) }}">{{ labels[m] }}</a>{{ ', ' if not loop.last }}{% endfor %}.</p>
+    <a class="btn" href="{{ url_for('topic', cid=rd.missing[0]) }}">Go to {{ labels[rd.missing[0]] }}</a>
+    <a class="btn secondary" href="{{ url_for('item', qid=first) }}">Try anyway</a>
+  {% endif %}
+  <h3>Why</h3>
+  <ol class="why">
+  {% for f in rd.facts %}
+    <li><span class="tag {{ f[3] }}">{{ f[3] }}</span> {{ label }} requires {{ labels[f[2]] }}{{ ' (directly)' if f[3] == 'asserted' else ' (through another prerequisite)' }}</li>
+  {% else %}<li>This topic has no prerequisites.</li>{% endfor %}
+  </ol>
+</div>
+{% endblock %}

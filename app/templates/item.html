@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ item.id }} · PyTutor{% endblock %}
+{% block body %}
+<div class="card">
+  <p class="muted">{{ 'Placement quiz · ' if placement }}Question {{ item.id }} · {% for c in item.concepts %}{{ labels[c] }}{{ ', ' if not loop.last }}{% endfor %}</p>
+  <h1>{{ item.question }}</h1>
+  <pre class="code">{{ item.code }}</pre>
+  <form method="post" action="{{ url_for('answer', qid=item.id) }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if item.type == 'multiple_choice' %}
+      {% for o in item.options %}
+        <label class="opt"><input type="radio" name="answer" value="{{ o.key }}" required> <span>{{ o.key }}) <code>{{ o.text }}</code></span></label>
+      {% endfor %}
+    {% else %}
+      <label for="answer">Exact output (one printed value per line)</label>
+      <textarea id="answer" name="answer" rows="3" maxlength="500" required autofocus></textarea>
+    {% endif %}
+    <p><button class="btn">Check my answer</button></p>
+  </form>
+</div>
+{% endblock %}

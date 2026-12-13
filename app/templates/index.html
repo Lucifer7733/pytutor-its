@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid">
+  <div>
+    <div class="card">
+      <h1>Learn to read Python conditions</h1>
+      <p class="lead">Predict what short programs print. PyTutor watches for specific misunderstandings, explains each decision it makes, and only labels a misconception after more than one answer points to it.</p>
+      {% if not placement_done %}
+        <p>Start with a 7-question placement quiz, one question per topic. It sets your starting point.</p>
+        <a class="btn" href="{{ url_for('item', qid=placement_next) }}">{{ 'Start placement quiz' if placement_next == 'Q01' else 'Continue placement quiz' }}</a>
+      {% elif rec.action == 'complete' %}
+        <div class="verdict ok">You have mastered every topic in this unit.</div>
+      {% else %}
+        <a class="btn" href="{{ url_for('item', qid=rec.item) if rec.item else '#' }}">Continue: recommended next question</a>
+      {% endif %}
+    </div>
+    {% if misconceptions %}
+    <div class="card">
+      <h2>What PyTutor has noticed</h2>
+      {% for m, st in misconceptions.items() %}
+        <p><span class="tag {{ st.status.split()[0] }}">{{ st.status }}</span> <strong>{{ mlabels[m].code }}</strong> {{ mlabels[m].label }}
+        <span class="muted">· evidence from {{ st.support|join(', ') }}</span></p>
+      {% endfor %}
+      <p class="muted">"Possible" means one answer pointed here; "probable" means two different questions in a row did.</p>
+    </div>
+    {% endif %}
+  </div>
+  <aside class="card">
+    <h2>Your topics</h2>
+    {% for c in concepts %}
+      <div class="concept"><div class="row"><a href="{{ url_for('topic', cid=c.id) }}">{{ c.label }}</a><span class="muted">{{ '%.0f'|format(c.p*100) }}%</span></div>
+      <div class="bar {{ 'done' if c.mastered }}"><div style="width: {{ '%.0f'|format(c.p*100) }}%"></div></div></div>
+    {% endfor %}
+    <p class="muted">Bars show the estimated probability you have mastered each topic. Click a topic to study it; PyTutor checks you are ready first.</p>
+    <form method="post" action="{{ url_for('reset') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn secondary small">Start over</button></form>
+  </aside>
+</div>
+{% endblock %}

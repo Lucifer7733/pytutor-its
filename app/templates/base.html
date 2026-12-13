@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PyTutor{% endblock %}</title>
+<style>
+  :root { --ink:#1c2430; --muted:#5b6675; --line:#d9dee5; --bg:#f6f7f9; --card:#fff;
+          --accent:#2f5fd0; --accent-soft:#e8eefc; --good:#1f7a4d; --good-soft:#e6f4ec;
+          --warn:#a15c00; --warn-soft:#fdf1e1; --bad:#b3261e; --bad-soft:#fbeaea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--card); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; }
+  .brand { font-weight:700; font-size:20px; color:var(--ink); text-decoration:none; }
+  .brand span { color:var(--accent); }
+  .kb { font-size:13px; color:var(--muted); }
+  .wrap { max-width:960px; margin:0 auto; padding:16px 24px; }
+  .grid { display:grid; grid-template-columns: 1fr 300px; gap:24px; align-items:start; }
+  @media (max-width:800px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:20px; }
+  h1 { font-size:24px; margin:0 0 6px; } h2 { font-size:18px; margin:0 0 12px; } h3 { font-size:15px; margin:16px 0 8px; }
+  p.lead { color:var(--muted); margin:0 0 16px; }
+  pre.code { background:#0f1720; color:#e6edf3; padding:14px 16px; border-radius:8px; font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow:auto; }
+  label { font-weight:600; display:block; margin:12px 0 6px; }
+  textarea, input[type=text] { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:15px ui-monospace,Menlo,monospace; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:8px; margin:8px 0; cursor:pointer; }
+  .opt code { font-size:14px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; border:0; padding:10px 18px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; cursor:pointer; }
+  .btn.secondary { background:var(--card); color:var(--accent); border:1px solid var(--accent); }
+  .btn.small { padding:6px 12px; font-size:13px; }
+  .bar { height:8px; background:#e9edf2; border-radius:6px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--accent); }
+  .bar.done > div { background:var(--good); }
+  .concept { margin:0 0 12px; } .concept .row { display:flex; justify-content:space-between; font-size:14px; margin-bottom:4px; }
+  .concept a { color:var(--ink); text-decoration:none; } .concept a:hover { text-decoration:underline; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; vertical-align:middle; }
+  .tag.asserted { background:#eef0f3; color:#3b4654; } .tag.inferred { background:var(--accent-soft); color:var(--accent); }
+  .tag.observed { background:var(--good-soft); color:var(--good); } .tag.computed { background:var(--warn-soft); color:var(--warn); }
+  .tag.possible { background:var(--warn-soft); color:var(--warn); } .tag.probable { background:var(--bad-soft); color:var(--bad); }
+  .tag.none, .tag.not { background:#eef0f3; color:#3b4654; }
+  .verdict { padding:12px 16px; border-radius:8px; font-weight:600; margin-bottom:16px; }
+  .verdict.ok { background:var(--good-soft); color:var(--good); } .verdict.no { background:var(--bad-soft); color:var(--bad); }
+  .misc { border-left:4px solid var(--warn); background:var(--warn-soft); padding:12px 16px; border-radius:6px; margin:12px 0; }
+  ol.why { padding-left:20px; margin:0; } ol.why li { margin:6px 0; }
+  table.tt { border-collapse:collapse; font-size:14px; margin-top:8px; } table.tt th, table.tt td { border:1px solid var(--line); padding:4px 10px; text-align:center; }
+  .muted { color:var(--muted); font-size:14px; }
+  .next { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:24px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="{{ url_for('index') }}">Py<span>Tutor</span></a>
+<span class="kb">Python conditional statements · knowledge base: {{ 'OWL ontology + HermiT' if kb_kind == 'ontology' else 'rule-based baseline (JSON)' }}</span></div></header>
+<main class="wrap">{% block body %}{% endblock %}</main>
+<footer>Prototype for COM7032M. No personal data is stored; your progress lives only in this browser session.</footer>
+</body>
+</html>

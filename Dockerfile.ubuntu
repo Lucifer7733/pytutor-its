@@ -1,0 +1,20 @@
+# PyTutor container on Ubuntu 24.04 LTS: Python 3.12 + OpenJDK (HermiT) + gunicorn.
+# This is the variant actually built and run during development (see results/deployment/).
+# Dockerfile (python:3.13-slim) is equivalent but was not built: Docker Hub was unreachable.
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3 python3-venv default-jre-headless ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+WORKDIR /srv/pytutor
+COPY requirements-prod.txt .
+RUN pip install --no-cache-dir -r requirements-prod.txt
+RUN useradd --create-home --uid 10001 pytutor
+COPY --chown=pytutor:pytutor . .
+USER pytutor
+EXPOSE 8000
+HEALTHCHECK --interval=10s --timeout=5s --start-period=20s \
+    CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/')" || exit 1
+CMD ["gunicorn", "--workers", "1", "--threads", "4", "--bind", "0.0.0.0:8000", "app.wsgi:app"]
