@@ -1,0 +1,785 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://pytutor.example.org/ontology"
+         xmlns="http://pytutor.example.org/ontology#">
+
+<owl:Ontology rdf:about="http://pytutor.example.org/ontology">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PyTutor ontology for Python conditional statements, version 1.0.0</rdfs:comment>
+  <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.0.0</owl:versionInfo>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#requiresConcept">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingConcept"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDirectPrerequisite">
+  <rdfs:subPropertyOf rdf:resource="#requiresConcept"/>
+  <rdfs:domain rdf:resource="#ProgrammingConcept"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#misconceptionRelatedToConcept">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#implicatesPrerequisite">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#misconceptionRelatedToConcept"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#requiresConcept"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#itemAssessesConcept">
+  <rdfs:domain rdf:resource="#DiagnosticItem"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#patternForItem">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ResponsePattern"/>
+  <rdfs:range rdf:resource="#DiagnosticItem"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#evidencesMisconception">
+  <rdfs:domain rdf:resource="#ResponsePattern"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <owl:inverseOf rdf:resource="#misconceptionDiagnosedBy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#misconceptionDiagnosedBy">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#ResponsePattern"/>
+  <owl:inverseOf rdf:resource="#evidencesMisconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#addressesMisconception">
+  <rdfs:domain rdf:resource="#RemedialActivity"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <owl:inverseOf rdf:resource="#misconceptionAddressedBy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#misconceptionAddressedBy">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#RemedialActivity"/>
+  <owl:inverseOf rdf:resource="#addressesMisconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#activityRequiresConcept">
+  <rdfs:domain rdf:resource="#LearningActivity"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMasteredConcept">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#conceptOrder">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingConcept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#learningObjective">
+  <rdfs:domain rdf:resource="#ProgrammingConcept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#itemCode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DiagnosticItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#itemQuestion">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DiagnosticItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DiagnosticItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#itemOption">
+  <rdfs:domain rdf:resource="#MultipleChoiceItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#answerValue">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ResponsePattern"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#misconceptionCode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#incorrectReasoning">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctExplanation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#feedbackText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#evidenceSource">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#activityInstructions">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningActivity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#ProgrammingConcept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#misconceptionRelatedToConcept"/>
+      <owl:someValuesFrom rdf:resource="#ProgrammingConcept"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#DiagnosticItem">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#itemAssessesConcept"/>
+      <owl:someValuesFrom rdf:resource="#ProgrammingConcept"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#ResponsePattern">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#patternForItem"/>
+      <owl:onClass rdf:resource="#DiagnosticItem"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#evidencesMisconception"/>
+      <owl:someValuesFrom rdf:resource="#Misconception"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningActivity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BooleanLogicConcept">
+  <rdfs:subClassOf rdf:resource="#ProgrammingConcept"/>
+  <owl:disjointWith rdf:resource="#ControlFlowConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ControlFlowConcept">
+  <rdfs:subClassOf rdf:resource="#ProgrammingConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PredictOutputItem">
+  <rdfs:subClassOf rdf:resource="#DiagnosticItem"/>
+  <owl:disjointWith rdf:resource="#MultipleChoiceItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MultipleChoiceItem">
+  <rdfs:subClassOf rdf:resource="#DiagnosticItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RemedialActivity">
+  <rdfs:subClassOf rdf:resource="#LearningActivity"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#addressesMisconception"/>
+      <owl:someValuesFrom rdf:resource="#Misconception"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#TruthTableActivity">
+  <rdfs:subClassOf rdf:resource="#RemedialActivity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TraceTableActivity">
+  <rdfs:subClassOf rdf:resource="#RemedialActivity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WorkedExampleActivity">
+  <rdfs:subClassOf rdf:resource="#RemedialActivity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BooleanLogicMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Misconception"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#misconceptionRelatedToConcept"/>
+          <owl:someValuesFrom rdf:resource="#BooleanLogicConcept"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ControlFlowMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Misconception"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#misconceptionRelatedToConcept"/>
+          <owl:someValuesFrom rdf:resource="#ControlFlowConcept"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#comparison_operators">
+  <rdf:type rdf:resource="#BooleanLogicConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Comparison operators</rdfs:label>
+  <conceptOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</conceptOrder>
+  <learningObjective rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Select and evaluate comparison operators (==, !=, &lt;, &lt;=, &gt;, &gt;=).</learningObjective>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#boolean_expressions">
+  <rdf:type rdf:resource="#BooleanLogicConcept"/>
+  <hasDirectPrerequisite rdf:resource="#comparison_operators"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boolean expressions</rdfs:label>
+  <conceptOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</conceptOrder>
+  <learningObjective rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Interpret expressions that evaluate to True or False.</learningObjective>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#logical_operators">
+  <rdf:type rdf:resource="#BooleanLogicConcept"/>
+  <hasDirectPrerequisite rdf:resource="#boolean_expressions"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Logical operators (and, or, not)</rdfs:label>
+  <conceptOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</conceptOrder>
+  <learningObjective rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Evaluate compound conditions built with and, or and not.</learningObjective>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#if_statement">
+  <rdf:type rdf:resource="#ControlFlowConcept"/>
+  <hasDirectPrerequisite rdf:resource="#boolean_expressions"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if statement</rdfs:label>
+  <conceptOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</conceptOrder>
+  <learningObjective rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict whether the body of an if statement runs.</learningObjective>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#if_else">
+  <rdf:type rdf:resource="#ControlFlowConcept"/>
+  <hasDirectPrerequisite rdf:resource="#if_statement"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if-else</rdfs:label>
+  <conceptOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</conceptOrder>
+  <learningObjective rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict which of two branches runs.</learningObjective>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#if_elif_else">
+  <rdf:type rdf:resource="#ControlFlowConcept"/>
+  <hasDirectPrerequisite rdf:resource="#if_else"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if-elif-else</rdfs:label>
+  <conceptOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</conceptOrder>
+  <learningObjective rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict which single branch of a multi-way chain runs.</learningObjective>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#condition_ordering">
+  <rdf:type rdf:resource="#ControlFlowConcept"/>
+  <hasDirectPrerequisite rdf:resource="#logical_operators"/>
+  <hasDirectPrerequisite rdf:resource="#if_elif_else"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Order of conditions</rdfs:label>
+  <conceptOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</conceptOrder>
+  <learningObjective rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explain why the order of elif conditions changes the result.</learningObjective>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M1_and_or_confusion">
+  <rdf:type rdf:resource="#Misconception"/>
+  <misconceptionRelatedToConcept rdf:resource="#logical_operators"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Confusing and with or</rdfs:label>
+  <misconceptionCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M1</misconceptionCode>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner evaluates a condition joined by 'and' as if it used 'or', or the reverse.</description>
+  <incorrectReasoning rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One true part is enough for 'and' (or: both parts are needed for 'or').</incorrectReasoning>
+  <correctExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'and' is True only when both sides are True; 'or' is True when at least one side is True.</correctExplanation>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check each side of the condition separately, then combine them: 'and' needs both to be True.</feedbackText>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Baron and Feitelson (2026): OR expressions harder than AND at the comprehension level (supporting, not direct, evidence)</evidenceSource>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M2_elif_as_independent_if">
+  <rdf:type rdf:resource="#Misconception"/>
+  <misconceptionRelatedToConcept rdf:resource="#if_elif_else"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Treating elif as an independent if</rdfs:label>
+  <misconceptionCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M2</misconceptionCode>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner believes every elif whose condition is True also runs, as if each were a separate if.</description>
+  <incorrectReasoning rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Each true condition in the chain runs its own block.</incorrectReasoning>
+  <correctExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python runs only the FIRST branch whose condition is True, then skips the rest of the chain.</correctExplanation>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An if-elif-else chain picks exactly one branch. Once a condition is True, later elif and else lines are skipped.</feedbackText>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Eckert and Kautz (2026, preprint): believing a chained selection is not exited after one branch runs</evidenceSource>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M3_assignment_as_comparison">
+  <rdf:type rdf:resource="#Misconception"/>
+  <misconceptionRelatedToConcept rdf:resource="#comparison_operators"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Confusing = with ==</rdfs:label>
+  <misconceptionCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M3</misconceptionCode>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner treats '=' (assignment) and '==' (equality test) as interchangeable.</description>
+  <incorrectReasoning rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'x = 5' inside a condition tests whether x is 5, or 'x == 5' stores 5 in x.</incorrectReasoning>
+  <correctExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'=' stores a value; '==' compares two values and produces True or False. Writing 'if x = 5:' is a SyntaxError in Python.</correctExplanation>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Read '=' as 'becomes' and '==' as 'is equal to?'. Only '==' belongs in a condition.</feedbackText>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hypothesis from the design analysis; not yet supported by a verified post-2019 source</evidenceSource>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M4_branch_order_irrelevant">
+  <rdf:type rdf:resource="#Misconception"/>
+  <misconceptionRelatedToConcept rdf:resource="#condition_ordering"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Believing branch order does not matter</rdfs:label>
+  <misconceptionCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M4</misconceptionCode>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner believes the most specific true condition wins, wherever it appears in the chain.</description>
+  <incorrectReasoning rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python looks for the best-matching branch.</incorrectReasoning>
+  <correctExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python tests conditions top to bottom and stops at the first True one, so a broad condition placed first hides later, narrower ones.</correctExplanation>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace the chain from the top. The first True condition wins, even if a later one fits 'better'.</feedbackText>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Eckert and Kautz (2026, preprint): believing conditions of a multi-branch statement are not checked in order</evidenceSource>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#A1_and_or_truth_table">
+  <rdf:type rdf:resource="#TruthTableActivity"/>
+  <addressesMisconception rdf:resource="#M1_and_or_confusion"/>
+  <activityRequiresConcept rdf:resource="#boolean_expressions"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Truth table: and vs or</rdfs:label>
+  <activityInstructions rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fill in a truth table for A and B and for A or B with A, B in {True, False}, then re-evaluate the condition.</activityInstructions>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#A2_elif_trace">
+  <rdf:type rdf:resource="#TraceTableActivity"/>
+  <addressesMisconception rdf:resource="#M2_elif_as_independent_if"/>
+  <activityRequiresConcept rdf:resource="#if_else"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace an elif chain</rdfs:label>
+  <activityInstructions rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Step through the chain line by line, ticking the first True condition and crossing out every branch after it.</activityInstructions>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#A3_assign_vs_compare">
+  <rdf:type rdf:resource="#WorkedExampleActivity"/>
+  <addressesMisconception rdf:resource="#M3_assignment_as_comparison"/>
+  <activityRequiresConcept rdf:resource="#comparison_operators"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Worked example: = versus ==</rdfs:label>
+  <activityInstructions rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Compare 'y = 5' with 'y == 5' side by side, then run both in the Python shell and explain the SyntaxError for 'if y = 5:'.</activityInstructions>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#A4_reorder_branches">
+  <rdf:type rdf:resource="#TraceTableActivity"/>
+  <addressesMisconception rdf:resource="#M4_branch_order_irrelevant"/>
+  <activityRequiresConcept rdf:resource="#if_elif_else"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reorder the branches</rdfs:label>
+  <activityInstructions rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict the output, then swap two elif lines and predict again. Explain why the result changes.</activityInstructions>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q01">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#comparison_operators"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a = 7
+b = 10
+print(a &gt;= b)</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q02">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#comparison_operators"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 3
+y = x == 5
+print(y)</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q02_01">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q02"/>
+  <evidencesMisconception rdf:resource="#M3_assignment_as_comparison"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q03">
+  <rdf:type rdf:resource="#MultipleChoiceItem"/>
+  <itemAssessesConcept rdf:resource="#comparison_operators"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 5
+if x = 5:
+    print('five')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What happens when Python tries to run this code?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">b</correctAnswer>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d|It sets x to 5 and then prints five</itemOption>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">c|It prints nothing</itemOption>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a|It prints five</itemOption>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">b|Python reports a SyntaxError and runs nothing</itemOption>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q03_02">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q03"/>
+  <evidencesMisconception rdf:resource="#M3_assignment_as_comparison"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q03_03">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q03"/>
+  <evidencesMisconception rdf:resource="#M3_assignment_as_comparison"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q04">
+  <rdf:type rdf:resource="#MultipleChoiceItem"/>
+  <itemAssessesConcept rdf:resource="#comparison_operators"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">score = 100</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which line correctly tests whether score is equal to 100?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">b</correctAnswer>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">c|if score := 100:</itemOption>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">b|if score == 100:</itemOption>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d|if score is = 100:</itemOption>
+  <itemOption rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a|if score = 100:</itemOption>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q04_04">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q04"/>
+  <evidencesMisconception rdf:resource="#M3_assignment_as_comparison"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q05">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#boolean_expressions"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">t = 5 &gt; 3
+print(t)</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q06">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#logical_operators"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 5
+if x &gt; 3 and x &gt; 10:
+    print('A')
+else:
+    print('B')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q06_05">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q06"/>
+  <evidencesMisconception rdf:resource="#M1_and_or_confusion"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q07">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#logical_operators"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 5
+if x &gt; 3 or x &gt; 10:
+    print('A')
+else:
+    print('B')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q07_06">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q07"/>
+  <evidencesMisconception rdf:resource="#M1_and_or_confusion"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q08">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#logical_operators"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">age = 20
+member = False
+if age &gt;= 18 and member:
+    print('Enter')
+else:
+    print('Denied')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Denied</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q08_07">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q08"/>
+  <evidencesMisconception rdf:resource="#M1_and_or_confusion"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Enter</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q09">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#if_statement"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 2
+if x &gt; 5:
+    print('big')
+print('done')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">done</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q10">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#if_else"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 7
+if x % 2 == 0:
+    print('even')
+else:
+    print('odd')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">odd</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q15">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#boolean_expressions"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">print(10 != 10)</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q16">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#if_statement"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 9
+if x &gt; 5:
+    print('big')
+print('done')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">big done</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q17">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#if_else"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">n = 0
+if n &gt; 0:
+    print('positive')
+else:
+    print('not positive')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not positive</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q11">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#if_elif_else"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">score = 85
+if score &gt;= 50:
+    print('Pass')
+elif score &gt;= 80:
+    print('Merit')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pass</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q11_08">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q11"/>
+  <evidencesMisconception rdf:resource="#M2_elif_as_independent_if"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pass Merit</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q11_09">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q11"/>
+  <evidencesMisconception rdf:resource="#M4_branch_order_irrelevant"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Merit</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q12">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#if_elif_else"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">n = 12
+if n &gt; 10:
+    print('big')
+elif n &gt; 5:
+    print('medium')
+else:
+    print('small')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">big</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q12_10">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q12"/>
+  <evidencesMisconception rdf:resource="#M2_elif_as_independent_if"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">big medium</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q13">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#condition_ordering"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">temp = 30
+if temp &gt; 10:
+    print('warm')
+elif temp &gt; 25:
+    print('hot')
+else:
+    print('cold')</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">warm</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q13_11">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q13"/>
+  <evidencesMisconception rdf:resource="#M2_elif_as_independent_if"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">warm hot</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q13_12">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q13"/>
+  <evidencesMisconception rdf:resource="#M4_branch_order_irrelevant"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hot</answerValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q14">
+  <rdf:type rdf:resource="#PredictOutputItem"/>
+  <itemAssessesConcept rdf:resource="#condition_ordering"/>
+  <itemCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">marks = 95
+if marks &gt;= 40:
+    grade = 'C'
+elif marks &gt;= 70:
+    grade = 'B'
+elif marks &gt;= 90:
+    grade = 'A'
+print(grade)</itemCode>
+  <itemQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this program print?</itemQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RP_Q14_13">
+  <rdf:type rdf:resource="#ResponsePattern"/>
+  <patternForItem rdf:resource="#Q14"/>
+  <evidencesMisconception rdf:resource="#M2_elif_as_independent_if"/>
+  <evidencesMisconception rdf:resource="#M4_branch_order_irrelevant"/>
+  <answerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</answerValue>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#A1_and_or_truth_table"/>
+    <rdf:Description rdf:about="#A2_elif_trace"/>
+    <rdf:Description rdf:about="#A4_reorder_branches"/>
+    <rdf:Description rdf:about="#A3_assign_vs_compare"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Q01"/>
+    <rdf:Description rdf:about="#Q02"/>
+    <rdf:Description rdf:about="#Q05"/>
+    <rdf:Description rdf:about="#Q06"/>
+    <rdf:Description rdf:about="#Q07"/>
+    <rdf:Description rdf:about="#Q08"/>
+    <rdf:Description rdf:about="#Q09"/>
+    <rdf:Description rdf:about="#Q10"/>
+    <rdf:Description rdf:about="#Q15"/>
+    <rdf:Description rdf:about="#Q16"/>
+    <rdf:Description rdf:about="#Q17"/>
+    <rdf:Description rdf:about="#Q11"/>
+    <rdf:Description rdf:about="#Q12"/>
+    <rdf:Description rdf:about="#Q13"/>
+    <rdf:Description rdf:about="#Q14"/>
+    <rdf:Description rdf:about="#Q03"/>
+    <rdf:Description rdf:about="#Q04"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#M1_and_or_confusion"/>
+    <rdf:Description rdf:about="#M2_elif_as_independent_if"/>
+    <rdf:Description rdf:about="#M3_assignment_as_comparison"/>
+    <rdf:Description rdf:about="#M4_branch_order_irrelevant"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#comparison_operators"/>
+    <rdf:Description rdf:about="#boolean_expressions"/>
+    <rdf:Description rdf:about="#logical_operators"/>
+    <rdf:Description rdf:about="#if_statement"/>
+    <rdf:Description rdf:about="#if_else"/>
+    <rdf:Description rdf:about="#if_elif_else"/>
+    <rdf:Description rdf:about="#condition_ordering"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ProgrammingConcept"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#DiagnosticItem"/>
+    <rdf:Description rdf:about="#ResponsePattern"/>
+    <rdf:Description rdf:about="#LearningActivity"/>
+    <rdf:Description rdf:about="#Learner"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
